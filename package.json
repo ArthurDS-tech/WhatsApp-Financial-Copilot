@@ -1,0 +1,30 @@
+{
+  "name": "copiloto-mei",
+  "version": "1.0.0",
+  "description": "Copiloto Financeiro para MEI e Autônomos via WhatsApp",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "migrate": "node supabase/run-migrations.js",
+    "export:csv": "node scripts/export-csv.js",
+    "test": "NODE_ENV=test TWILIO_VALIDATE_SIGNATURE=false jest --runInBand",
+    "test:watch": "NODE_ENV=test TWILIO_VALIDATE_SIGNATURE=false jest --watch"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
+    "@supabase/supabase-js": "2.39.0",
+    "date-fns": "^3.3.0",
+    "date-fns-tz": "^3.1.0",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "node-cron": "^3.0.3",
+    "twilio": "^5.0.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "nodemon": "^3.0.3"
+  }
+}

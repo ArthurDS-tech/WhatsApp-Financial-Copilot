@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoPiloto MEI - Painel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-glow"></div>
+    <main class="container">
+      <header class="hero">
+        <h1>CoPiloto MEI</h1>
+        <p>Painel financeiro completo para operação, suporte e acompanhamento de usuários.</p>
+      </header>
+
+      <section class="panel auth-panel">
+        <div class="field">
+          <label for="token">Token Admin</label>
+          <input id="token" type="password" placeholder="WEBHOOK_SECRET" />
+        </div>
+        <div class="field">
+          <label for="phone">Telefone do usuário</label>
+          <input id="phone" type="text" placeholder="+5511999999999" />
+        </div>
+        <button id="loadBtn">Carregar dados</button>
+      </section>
+
+      <section id="status" class="status hidden"></section>
+
+      <section id="dashboard" class="hidden">
+        <div class="grid kpis">
+          <article class="card">
+            <h3>Receitas</h3>
+            <p id="kpiRevenue">R$0,00</p>
+          </article>
+          <article class="card">
+            <h3>Gastos</h3>
+            <p id="kpiExpense">R$0,00</p>
+          </article>
+          <article class="card">
+            <h3>Saldo</h3>
+            <p id="kpiBalance">R$0,00</p>
+          </article>
+          <article class="card">
+            <h3>Projeção</h3>
+            <p id="kpiProjection">R$0,00</p>
+          </article>
+        </div>
+
+        <div class="grid two-cols">
+          <article class="card">
+            <h3>Perfil do usuário</h3>
+            <ul id="userMeta" class="meta-list"></ul>
+            <button id="exportBtn" class="secondary">Exportar CSV (Plano Pro)</button>
+          </article>
+          <article class="card">
+            <h3>Gastos por categoria</h3>
+            <ul id="categories" class="list"></ul>
+          </article>
+        </div>
+
+        <article class="card table-card">
+          <h3>Últimas transações</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Tipo</th>
+                  <th>Categoria</th>
+                  <th>Descrição</th>
+                  <th>Valor</th>
+                </tr>
+              </thead>
+              <tbody id="transactions"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
